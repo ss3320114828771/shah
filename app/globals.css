@@ -1,26 +1,84 @@
-@import "tailwindcss";
+@import "tailwindcss";   /* یہ واحد لائن اب کافی ہے — v4+ میں */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Advanced Animated Gradient Background */
+@keyframes advanced-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-advanced-gradient {
+  background: linear-gradient(
+    60deg,
+    #7c3aed,  /* violet */
+    #ec4899,  /* pink */
+    #f43f5e,  /* rose */
+    #a855f7,  /* purple */
+    #7c3aed
+  );
+  background-size: 300% 300%;
+  animation: advanced-gradient 12s ease infinite;
+}
+
+/* Extra Glow + Hover Shine */
+.glow-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.glow-hover::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #7c3aed, #ec4899, #f43f5e, #a855f7);
+  opacity: 0;
+  transition: opacity 0.5s;
+  filter: blur(12px);
+  z-index: -1;
+}
+
+.glow-hover:hover::before {
+  opacity: 0.7;
+}
+
+.glow-hover:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* Super Smooth Floating Effect */
+@keyframes advanced-float {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+  25% {
+    transform: translateY(-12px) translateX(6px) scale(1.02);
+  }
+  50% {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+  75% {
+    transform: translateY(-8px) translateX(-6px) scale(1.01);
+  }
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+.animate-advanced-float {
+  animation: advanced-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
 }
